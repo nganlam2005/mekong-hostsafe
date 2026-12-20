@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mekong HostSafe Web-App Demo V1.0 | STARTUP CTEC 2026-2027</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #122542;
+      --emerald: #1E6B52;
+      --emerald-light: #E8F5EE;
+      --red: #B91C1C;
+      --red-light: #FEF2F2;
+      --blue: #1D4ED8;
+      --blue-light: #EFF6FF;
+      --green: #15803D;
+      --green-light: #F0FDF4;
+      --amber: #D97706;
+      --amber-light: #FFFBEB;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #0F223D 0%, #1B365D 45%, #1E6B52 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 520px) {
+      body { padding: 18px 12px; }
+      .app-shell {
+        min-height: 860px;
+        border-radius: 28px;
+        border: 6px solid #0F172A;
+        overflow: hidden;
+      }
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #24477A 65%, var(--emerald) 100%);
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      color: #A7F3D0;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .demo-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(253, 230, 138, 0.2);
+      border: 1px solid rgba(253, 230, 138, 0.6);
+      color: #FDE68A;
+      white-space: nowrap;
+    }
+
+    .status-strip {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.18);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      color: #E2E8F0;
+    }
+
+    .dot-live {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+
+    /* Main Content */
+    .app-body {
+      flex: 1;
+      padding: 14px 14px 88px;
+      overflow-y: auto;
+    }
+
+    .screen { display: none; animation: fadeIn 0.25s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* NFC/QR Zone Buttons on Home */
+    .zone-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 10px;
+    }
+
+    .zone-btn {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 16px;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .zone-btn:active { transform: scale(0.985); }
+
+    .zone-red {
+      background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+      border: 1.5px solid #FCA5A5;
+      border-left: 7px solid var(--red);
+    }
+    .zone-blue {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 1.5px solid #93C5FD;
+      border-left: 7px solid var(--blue);
+    }
+    .zone-green {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border: 1.5px solid #86EFAC;
+      border-left: 7px solid var(--green);
+    }
+
+    .zone-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      flex-shrink: 0;
+      font-weight: 800;
+    }
+    .zone-red .zone-icon { background: var(--red); }
+    .zone-blue .zone-icon { background: var(--blue); }
+    .zone-green .zone-icon { background: var(--green); }
+
+    .zone-meta { flex: 1; }
+    .zone-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .zone-red .zone-tag { color: var(--red); }
+    .zone-blue .zone-tag { color: var(--blue); }
+    .zone-green .zone-tag { color: var(--green); }
+
+    .zone-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 2px 0;
+    }
+    .zone-desc {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .zone-arrow {
+      font-size: 18px;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    /* KPI Strip on Home */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .kpi-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .kpi-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Section Header Banners */
+    .zone-banner {
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .banner-red { background: linear-gradient(135deg, #991B1B, #DC2626); }
+    .banner-blue { background: linear-gradient(135deg, #1E40AF, #2563EB); }
+    .banner-green { background: linear-gradient(135deg, #166534, #16A34A); }
+    .zone-banner h2 { font-size: 15.5px; font-weight: 800; }
+    .zone-banner p { font-size: 11.5px; opacity: 0.92; margin-top: 2px; }
+
+    /* Sub-tabs inside zones */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .sub-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sub-tab.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Consent Box */
+    .consent-box {
+      background: var(--amber-light);
+      border: 1px solid #FCD34D;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #78350F;
+    }
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--emerald);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      width: 100%;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1.5px solid var(--border);
+    }
+    .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 10px; }
+
+    /* Sample Passport Chips */
+    .sample-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .sample-chip {
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 8px 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .sample-chip:hover, .sample-chip.selected {
+      border-color: var(--red);
+      background: var(--red-light);
+      color: var(--red);
+    }
+
+    /* Passport Preview & Laser Scan Animation */
+    .scanner-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+      color: #fff;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 2px solid #94A3B8;
+      display: none;
+    }
+    .scanner-stage.visible { display: block; }
+
+    .passport-mock {
+      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: #0F172A;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: "Courier New", monospace;
+      position: relative;
+      overflow: hidden;
+    }
+    .pp-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      border-bottom: 1px solid #CBD5E1;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+    }
+    .pp-body {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .pp-avatar {
+      width: 58px;
+      height: 72px;
+      border-radius: 6px;
+      background: #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .pp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .pp-lines { font-size: 11px; line-height: 1.45; flex: 1; }
+    .pp-mrz {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #94A3B8;
+      font-size: 9.5px;
+      letter-spacing: 0.6px;
+      color: #334155;
+      word-break: break-all;
+    }
+
+    .laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #EF4444;
+      box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.85);
+      top: 0;
+      display: none;
+    }
+    .scanning .laser-line {
+      display: block;
+      animation: scanMove 1.1s linear infinite;
+    }
+    @keyframes scanMove {
+      0% { top: 4%; }
+      50% { top: 92%; }
+      100% { top: 4%; }
+    }
+
+    .scan-progress {
+      margin-top: 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    /* Extracted Form Fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 3px; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .form-group input, .form-group select {
+      padding: 9px 10px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #F8FAFC;
+    }
+    .form-group input:focus { outline: none; border-color: var(--emerald); background: #fff; }
+
+    .privacy-countdown {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Signature Canvas */
+    .sig-wrap {
+      border: 2px dashed #94A3B8;
+      border-radius: 12px;
+      background: #FFFFFF;
+      position: relative;
+      touch-action: none;
+      margin: 8px 0;
+    }
+    #sigCanvas {
+      width: 100%;
+      height: 145px;
+      display: block;
+      cursor: crosshair;
+      border-radius: 10px;
+    }
+    .sig-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94A3B8;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* Service Pricing Calculator (Blue Zone) */
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .service-item:last-child { border-bottom: none; }
+    .svc-info { flex: 1; }
+    .svc-name { font-size: 13.5px; font-weight: 700; color: var(--navy); }
+    .svc-en { font-size: 11.5px; color: var(--muted); font-style: italic; }
+    .svc-price { font-size: 12.5px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #F1F5F9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .qty-num { min-width: 22px; text-align: center; font-weight: 800; font-size: 14px; }
+
+    .bill-summary {
+      background: linear-gradient(135deg, var(--navy), #23497D);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #E2E8F0;
+    }
+    .bill-total {
+      border-top: 1px solid rgba(255,255,255,0.22);
+      padding-top: 8px;
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .bill-total strong { font-size: 20px; color: #6EE7B7; }
+
+    /* Phrasebook Cards (Green Zone / Offline Kit) */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .phrase-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--emerald);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .phrase-card.z-red { border-left-color: var(--red); }
+    .phrase-card.z-blue { border-left-color: var(--blue); }
+    .phrase-card.z-green { border-left-color: var(--green); }
+
+    .phrase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .phrase-code {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    .z-red .phrase-code { background: var(--red); }
+    .z-blue .phrase-code { background: var(--blue); }
+    .z-green .phrase-code { background: var(--green); }
+
+    .phrase-vn { font-size: 13.5px; font-weight: 700; color: var(--navy); flex: 1; }
+    .phrase-en { font-size: 13px; color: #334155; margin-bottom: 7px; line-height: 1.35; }
+    .phrase-phonetic {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 16.5px; /* Large 16pt+ for hosts >45 */
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .z-red .phrase-phonetic { background: var(--red-light); color: var(--red); border-color: #FCA5A5; }
+    .z-blue .phrase-phonetic { background: var(--blue-light); color: var(--blue); border-color: #93C5FD; }
+    .z-green .phrase-phonetic { background: var(--green-light); color: var(--green); border-color: #86EFAC; }
+
+    .speak-btn {
+      border: none;
+      background: var(--navy);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .speak-btn:active { opacity: 0.85; }
+
+    /* Emergency & Rating */
+    .emg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .emg-btn {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      border: 1.5px solid #FCA5A5;
+      background: var(--red-light);
+      color: var(--red);
+    }
+    .emg-btn span { font-size: 11px; font-weight: 600; color: #7F1D1D; margin-top: 2px; }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .star {
+      font-size: 32px;
+      cursor: pointer;
+      color: #CBD5E1;
+      transition: transform 0.15s;
+    }
+    .star.lit { color: #F59E0B; transform: scale(1.1); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 520px) {
+      .bottom-nav {
+        position: sticky;
+        left: auto;
+        transform: none;
+        border-radius: 0 0 22px 22px;
+      }
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 2px;
+      cursor: pointer;
+      color: #64748B;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .nav-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: #F1F5F9;
+      transition: all 0.15s;
+    }
+    .nav-item.active { color: var(--navy); }
+    .nav-item.active .nav-dot { background: var(--navy); color: #fff; }
+    .nav-item.active[data-target="red"] { color: var(--red); }
+    .nav-item.active[data-target="red"] .nav-dot { background: var(--red); color: #fff; }
+    .nav-item.active[data-target="blue"] { color: var(--blue); }
+    .nav-item.active[data-target="blue"] .nav-dot { background: var(--blue); color: #fff; }
+    .nav-item.active[data-target="green"] { color: var(--green); }
+    .nav-item.active[data-target="green"] .nav-dot { background: var(--green); color: #fff; }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: #0F172A;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .badge-ok {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">MH</div>
+          <div>
+            <div class="brand-title">MEKONG HOSTSAFE</div>
+            <div class="brand-sub">Pháp lý lưu trú & Giao tiếp song ngữ CTEC</div>
+          </div>
+        </div>
+        <span class="demo-pill">MVP DEMO V1.0</span>
+      </div>
+      <div class="status-strip">
+        <div><span class="dot-live"></span>Chạm NFC / Quét QR 3 vùng màu</div>
+        <div style="font-weight:700; color:#A7F3D0;">100% Offline Ready</div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-body">
+
+      <!-- ==================== SCREEN 1: HOME ==================== -->
+      <section class="screen active" id="screen-home">
+        <div class="card" style="background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%); border-color: #BBF7D0;">
+          <div class="card-title" style="color: var(--emerald);">
+            🌿 Trạm lễ tân thông minh cho Du lịch cộng đồng Cần Thơ
+          </div>
+          <p class="card-sub">
+            Mô phỏng tương tác trực tiếp 03 vùng chạm chip <strong>NFC / mã QR</strong> trên kệ tre sinh thái <strong>Mekong HostSafe Kit</strong>. Chạm vào từng vùng màu bên dưới để trải nghiệm quy trình đón khách quốc tế chỉ trong <strong>30 giây</strong>.
+          </p>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-val">-87,5%</div>
+              <div class="kpi-lbl">Thời gian khai báo (12p ➔ 1,5p)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">24 giờ</div>
+              <div class="kpi-lbl">Tự xóa ảnh hộ chiếu gốc</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-val">16pt+</div>
+              <div class="kpi-lbl">Phiên âm chữ lớn & phát âm</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin: 14px 2px 6px;">
+          CHỌN VÙNG CHẠM NFC / QR TRÊN KỆ TRE:
+        </div>
+
+        <div class="zone-grid">
+          <button class="zone-btn zone-red" onclick="switchTab('red')">
+            <div class="zone-icon">ĐỎ</div>
+            <div class="zone-meta">
+              <div class="zone-tag">Vùng Đỏ • Red Zone (Pháp lý & An toàn)</div>
+              <div class="zone-name">Quét Hộ chiếu OCR (30s) & An toàn Sông nước</div>
+              <div class="zone-desc">Trích xuất tự động khai báo tạm trú (TT 87/2026/TT-BCA) & Ký phiếu an toàn sông nước song ngữ.</div>
+            </div>
+            <div class="zone-arrow">›</div>
+          </button>
+
+          <button class="zone-btn zone-blue" onclick="switchTab('blue')">
+            <div class="zone-icon">XD</div>
+            <div class="zone-meta">
+              <div class="zone-tag">Vùng Xanh dương • Blue Zone (Thương mại)</div>
+              <div class="zone-name">Bảng giá Song ngữ & Thỏa thuận Homestay</div>
+              <div class="zone-desc">Tính báo giá tức thì (VNĐ/USD), minh bạch phụ thu – hoàn hủy 48h, tăng doanh thu bán thêm dịch vụ.</div>
+            </div>
+            <div class="zone-arrow">›</div>
+          </button>
+
+          <button class="zone-btn zone-green" onclick="switchTab('green')">
+            <div class="zone-icon">XL</div>
+            <div class="zone-meta">
+              <div class="zone-tag">Vùng Xanh lá • Green Zone (Giao tiếp & Hỗ trợ)</div>
+              <div class="zone-name">Sổ tay 18 câu chữ 16pt, Khẩn cấp & Đánh giá</div>
+              <div class="zone-desc">Nghe phát âm tiếng Anh trực tiếp cho chủ hộ >45 tuổi, gọi khẩn cấp 115 & thu thập đánh giá 5 sao.</div>
+            </div>
+            <div class="zone-arrow">›</div>
+          </button>
+        </div>
+
+        <div class="card" style="margin-top: 14px;">
+          <div class="card-title">⚖️ Căn cứ pháp lý cập nhật 2026</div>
+          <p class="card-sub">
+            • <strong>Thông tư 87/2026/TT-BCA</strong>: Khai báo tạm trú điện tử người nước ngoài.<br/>
+            • <strong>Nghị định 282/2025/NĐ-CP</strong>: Phạt 3–20 triệu đồng nếu không khai báo tạm trú.<br/>
+            • <strong>Luật số 91/2025/QH15</strong>: Bảo vệ dữ liệu cá nhân (hiệu lực 01/01/2026).
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: RED ZONE ==================== -->
+      <section class="screen" id="screen-red">
+        <div class="zone-banner banner-red">
+          <div>
+            <h2>VÙNG ĐỎ: PHÁP LÝ LƯU TRÚ & AN TOÀN</h2>
+            <p>Quét hộ chiếu OCR 30 giây & Ký phiếu an toàn sông nước</p>
+          </div>
+          <span style="font-size:22px;">🛂</span>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="rtab-ocr" onclick="switchRedSub('ocr')">1. Quét Hộ chiếu OCR</button>
+          <button class="sub-tab" id="rtab-safety" onclick="switchRedSub('safety')">2. Ký An toàn Sông nước</button>
+        </div>
+
+        <!-- RED SUB 1: OCR -->
+        <div id="red-sub-ocr">
+          <div class="card">
+            <div class="card-title">Bước 1: Xác nhận bảo vệ dữ liệu cá nhân</div>
+            <div class="consent-box">
+              <input type="checkbox" id="consentCheck" checked />
+              <label for="consentCheck">
+                <strong>Đồng ý theo Luật số 91/2025/QH15 / Data Consent:</strong> Du khách đồng ý quét trang nhân thân hộ chiếu chỉ phục vụ khai báo tạm trú theo <em>Thông tư 87/2026/TT-BCA</em>. Ảnh gốc sẽ <strong>tự động xóa vĩnh viễn sau 24 giờ</strong>.
+              </label>
+            </div>
+
+            <div class="card-title" style="margin-top:4px;">Bước 2: Chọn hộ chiếu mẫu (Demo) hoặc chụp ảnh thật</div>
+            <p class="card-sub">Chạm nhanh 01 khách quốc tế bên dưới để mô phỏng quét OCR trong 2 giây:</p>
+
+            <div class="sample-row">
+              <button class="sample-chip" onclick="runSampleOCR(0, this)">🇬🇧 Anh<br/><span style="font-weight:500;font-size:10px;">David Miller</span></button>
+              <button class="sample-chip" onclick="runSampleOCR(1, this)">🇫🇷 Pháp<br/><span style="font-weight:500;font-size:10px;">Claire Dubois</span></button>
+              <button class="sample-chip" onclick="runSampleOCR(2, this)">🇦🇺 Úc<br/><span style="font-weight:500;font-size:10px;">Liam Taylor</span></button>
+            </div>
+
+            <label class="btn btn-outline btn-sm" style="margin-bottom:10px;">
+              📷 Hoặc chụp / tải ảnh hộ chiếu thật từ điện thoại
+              <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)" />
+            </label>
+
+            <!-- Scanner Preview -->
+            <div class="scanner-stage" id="scannerStage">
+              <div class="passport-mock" id="passportCard">
+                <div class="laser-line"></div>
+                <div class="pp-header">
+                  <span id="ppCountry">PASSPORT • UNITED KINGDOM</span>
+                  <span id="ppType">TYPE P</span>
+                </div>
+                <div class="pp-body">
+                  <div class="pp-avatar" id="ppAvatar">👤</div>
+                  <div class="pp-lines">
+                    <div><strong>SURNAME / NAME:</strong> <span id="ppName">MILLER, DAVID</span></div>
+                    <div><strong>PASSPORT NO.:</strong> <span id="ppNo">548921047</span></div>
+                    <div><strong>DOB:</strong> <span id="ppDob">14/05/1988</span> &nbsp;|&nbsp; <strong>SEX:</strong> <span id="ppSex">M</span></div>
+                    <div><strong>NATIONALITY:</strong> <span id="ppNat">BRITISH</span></div>
+                  </div>
+                </div>
+                <div class="pp-mrz" id="ppMrz">P&lt;GBRMILLER&lt;&lt;DAVID&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br/>5489210478GBR8805144M3205142&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;04</div>
+              </div>
+              <div class="scan-progress">
+                <span id="scanStatusText">⏳ Đang trích xuất dữ liệu OCR...</span>
+                <span id="scanTimerText">0.0s</span>
+              </div>
+            </div>
+
+            <!-- Extracted Results -->
+            <div id="ocrResultArea" style="display:none;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:13.5px; font-weight:800; color:var(--emerald);">✅ Trích xuất thành công!</span>
+                <span class="badge-ok" id="elapsedBadge">Hoàn tất trong 1.8 giây</span>
+              </div>
+
+              <div class="privacy-countdown" id="privacyBar">
+                <div>🔒 Ảnh gốc tự xóa sau: <strong id="countdownClock">23:59:59</strong></div>
+                <button class="btn btn-outline btn-sm" style="width:auto; padding:4px 8px; color:var(--red); border-color:#FCA5A5;" onclick="deletePhotoNow()">Xóa ngay</button>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label>Họ và tên (Full Name - Chuẩn Cổng DVC)</label>
+                  <input type="text" id="fName" />
+                </div>
+                <div class="form-group">
+                  <label>Số hộ chiếu (Passport No.)</label>
+                  <input type="text" id="fPassport" />
+                </div>
+                <div class="form-group">
+                  <label>Quốc tịch (Nationality)</label>
+                  <input type="text" id="fNation" />
+                </div>
+                <div class="form-group">
+                  <label>Ngày sinh (DOB)</label>
+                  <input type="text" id="fDob" />
+                </div>
+                <div class="form-group">
+                  <label>Giới tính (Sex)</label>
+                  <input type="text" id="fSex" />
+                </div>
+                <div class="form-group full">
+                  <label>Ngày đến lưu trú (Check-in Date)</label>
+                  <input type="text" id="fCheckin" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:12px;">
+                <button class="btn btn-emerald btn-sm" onclick="copyPoliceData()">📋 Sao chép nộp Cổng DVC</button>
+                <button class="btn btn-red btn-sm" onclick="switchRedSub('safety')">✍️ Sang Bước Ký An Toàn</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RED SUB 2: RIVER SAFETY SIGNATURE -->
+        <div id="red-sub-safety" style="display:none;">
+          <div class="card">
+            <div class="card-title">🦺 Phiếu Nội quy An toàn Sông nước (BM-HS01)</div>
+            <p class="card-sub" style="margin-bottom:8px;">
+              <strong>Tiếng Việt:</strong> Mặc áo phao 100% khi xuống xuồng, không đứng/nhoài người ra mạn xuồng, cẩn thận cầu khỉ trơn trượt. Du khách tự nguyện tham gia và khai báo dị ứng thực phẩm.<br/>
+              <strong>English:</strong> Wear a life jacket at all times on boats, stay seated, watch slippery bamboo bridges. Voluntary eco-tour participation & allergy declaration.
+            </p>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Tên du khách / Guest Name</label>
+              <input type="text" id="sigGuestName" placeholder="Tự động điền từ OCR hoặc nhập tay..." />
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Khai báo dị ứng / Food Allergy Declaration</label>
+              <select id="allergySelect">
+                <option value="None">Không có dị ứng / No known food allergies</option>
+                <option value="Peanuts">Dị ứng đậu phộng / Peanut allergy</option>
+                <option value="Seafood">Dị ứng hải sản / Seafood allergy</option>
+                <option value="Vegetarian">Ăn chay / Vegetarian diet</option>
+              </select>
+            </div>
+
+            <label style="font-size:11.5px; font-weight:700; color:var(--navy);">Du khách ký xác nhận trực tiếp bên dưới / Guest Signature:</label>
+            <div class="sig-wrap">
+              <canvas id="sigCanvas" width="420" height="145"></canvas>
+              <div class="sig-placeholder" id="sigPlaceholder">✍️ Dùng ngón tay hoặc chuột ký tại đây</div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 2fr; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="clearSignature()">Xóa chữ ký</button>
+              <button class="btn btn-red btn-sm" onclick="confirmSafetyForm()">✅ Xác nhận & Lưu biên bản</button>
+            </div>
+
+            <div id="safetySignedBadge" style="display:none; margin-top:10px; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:10px; padding:10px; font-size:12.5px; color:#065F46;">
+              <strong>✅ ĐÃ XÁC NHẬN AN TOÀN SÔNG NƯỚC (BM-HS01)</strong><br/>
+              <span id="safetySignedInfo"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: BLUE ZONE ==================== -->
+      <section class="screen" id="screen-blue">
+        <div class="zone-banner banner-blue">
+          <div>
+            <h2>VÙNG XANH DƯƠNG: THƯƠNG MẠI SONG NGỮ</h2>
+            <p>Bảng giá niêm yết minh bạch & Thỏa thuận Homestay (BM-HS02)</p>
+          </div>
+          <span style="font-size:22px;">🧾</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📋 Chọn dịch vụ & Tính báo giá tức thì (No Hidden Fees)</div>
+          <p class="card-sub" style="margin-bottom:6px;">Giúp chủ nhà vườn báo giá rõ ràng, tự tin bán thêm dịch vụ (upsell) cho khách quốc tế:</p>
+
+          <div id="serviceList"></div>
+
+          <div class="bill-summary">
+            <div class="bill-row">
+              <span>Đặt cọc giữ chỗ (30% Deposit):</span>
+              <span id="billDeposit">0 VNĐ</span>
+            </div>
+            <div class="bill-row">
+              <span>Quy đổi tham khảo (Approx. USD):</span>
+              <span id="billUsd">$0.00</span>
+            </div>
+            <div class="bill-total">
+              <span style="font-size:13.5px; font-weight:700;">TỔNG CỘNG / TOTAL:</span>
+              <strong id="billTotal">0 VNĐ</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-blue" style="margin-top:10px;" onclick="showAgreementSummary()">
+            📄 Xuất phiếu xác nhận báo giá song ngữ
+          </button>
+
+          <div id="agreementBox" style="display:none; margin-top:10px; background:var(--blue-light); border:1px solid #93C5FD; border-radius:12px; padding:12px; font-size:12px; line-height:1.45; color:var(--navy);">
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📜 Tóm tắt Điều khoản Minh bạch (BM-HS02)</div>
+          <p class="card-sub">
+            • <strong>Nhận/Trả phòng:</strong> Check-in 14:00 | Check-out 12:00. Trả trễ: 100.000đ/giờ.<br/>
+            • <strong>Hoàn hủy 48h:</strong> Hủy trước 48h hoàn 100% cọc; dưới 48h giữ 30% cọc.<br/>
+            • <strong>Bất khả kháng (Mưa bão/lệnh cấm sông):</strong> Dời lịch miễn phí hoặc hoàn 100% phần chưa sử dụng.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: GREEN ZONE ==================== -->
+      <section class="screen" id="screen-green">
+        <div class="zone-banner banner-green">
+          <div>
+            <h2>VÙNG XANH LÁ: GIAO TIẾP 16PT & HỖ TRỢ</h2>
+            <p>18 mẫu câu có phát âm, gọi khẩn cấp & đánh giá 5 sao</p>
+          </div>
+          <span style="font-size:22px;">🔊</span>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="gtab-phrases" onclick="switchGreenSub('phrases')">🗣️ Sổ tay 18 câu (16pt)</button>
+          <button class="sub-tab" id="gtab-support" onclick="switchGreenSub('support')">🆘 Khẩn cấp & Đánh giá</button>
+        </div>
+
+        <!-- GREEN SUB 1: PHRASEBOOK -->
+        <div id="green-sub-phrases">
+          <div class="filter-pills">
+            <button class="pill active" onclick="filterPhrases('all', this)">Tất cả (18)</button>
+            <button class="pill" onclick="filterPhrases('red', this)">🔴 Pháp lý (6)</button>
+            <button class="pill" onclick="filterPhrases('blue', this)">🔵 Báo giá (6)</button>
+            <button class="pill" onclick="filterPhrases('green', this)">🟢 Sự cố (6)</button>
+          </div>
+          <div id="phraseContainer"></div>
+        </div>
+
+        <!-- GREEN SUB 2: EMERGENCY & REVIEW -->
+        <div id="green-sub-support" style="display:none;">
+          <div class="card">
+            <div class="card-title" style="color:var(--red);">🆘 Kênh hỗ trợ khẩn cấp Cần Thơ (1 chạm)</div>
+            <p class="card-sub">Kết nối nhanh khi có sự cố sức khỏe, an ninh hoặc cần phiên dịch tình huống đột xuất:</p>
+            <div class="emg-grid">
+              <a class="emg-btn" href="tel:115">🚑 Cấp cứu 115<span>Medical Emergency</span></a>
+              <a class="emg-btn" href="tel:113">🚔 Công an 113<span>Police / Security</span></a>
+              <a class="emg-btn" href="tel:114">🚒 Cứu hỏa 114<span>Fire & Rescue</span></a>
+              <a class="emg-btn" href="javascript:void(0)" onclick="showToast('📞 Đang kết nối Nhóm Zalo Phiên dịch Mekong HostSafe...')" style="background:var(--emerald-light); border-color:#6EE7B7; color:var(--emerald);">💬 Hotline HostSafe<span>Hỗ trợ phiên dịch</span></a>
+            </div>
+          </div>
+
+          <div class="card" style="text-align:center;">
+            <div class="card-title" style="justify-content:center;">⭐ Đánh giá trải nghiệm / Guest Review</div>
+            <p class="card-sub">Thank you for staying with us! Please rate your experience at our Mekong Homestay:</p>
+            <div class="stars" id="starRow">
+              <span class="star lit" onclick="setRating(1)">★</span>
+              <span class="star lit" onclick="setRating(2)">★</span>
+              <span class="star lit" onclick="setRating(3)">★</span>
+              <span class="star lit" onclick="setRating(4)">★</span>
+              <span class="star lit" onclick="setRating(5)">★</span>
+            </div>
+            <input type="text" id="reviewText" placeholder="Chia sẻ cảm nhận của bạn / Write a short comment..." style="width:100%; padding:10px; border:1.5px solid var(--border); border-radius:10px; font-size:13px; margin-bottom:10px;" />
+            <button class="btn btn-green" onclick="submitReview()">🌟 Gửi đánh giá / Submit Review</button>
+            <div id="reviewDone" style="display:none; margin-top:10px; font-size:12.5px; font-weight:700; color:var(--green);">
+              🎉 Cảm ơn bạn! Đánh giá đã được ghi nhận (Mục tiêu điểm hài lòng ≥ 4.8/5).
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="home" onclick="switchTab('home')">
+        <div class="nav-dot">🏠</div>
+        <span>Trang chủ</span>
+      </button>
+      <button class="nav-item" data-target="red" onclick="switchTab('red')">
+        <div class="nav-dot">🛂</div>
+        <span>Vùng Đỏ</span>
+      </button>
+      <button class="nav-item" data-target="blue" onclick="switchTab('blue')">
+        <div class="nav-dot">🧾</div>
+        <span>Xanh dương</span>
+      </button>
+      <button class="nav-item" data-target="green" onclick="switchTab('green')">
+        <div class="nav-dot">🔊</div>
+        <span>Xanh lá</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // ==================== DATA ====================
+    const SAMPLE_PASSPORTS = [
+      {
+        countryHeader: "PASSPORT • UNITED KINGDOM",
+        name: "MILLER, DAVID",
+        passportNo: "548921047",
+        nationality: "United Kingdom (GBR)",
+        dob: "14/05/1988",
+        sex: "Nam / Male (M)",
+        mrz: "P<GBRMILLER<<DAVID<<<<<<<<<<<<<<<<<<<<<<<<<<\n5489210478GBR8805144M3205142<<<<<<<<<<<<<<04",
+        avatar: "🧑🏼"
+      },
+      {
+        countryHeader: "PASSEPORT • RÉPUBLIQUE FRANÇAISE",
+        name: "DUBOIS, CLAIRE SOPHIE",
+        passportNo: "21CF88412",
+        nationality: "France (FRA)",
+        dob: "22/09/1993",
+        sex: "Nữ / Female (F)",
+        mrz: "P<FRADUBOIS<<CLAIRE<SOPHIE<<<<<<<<<<<<<<<<<<\n21CF884124FRA9309221F3109228<<<<<<<<<<<<<<02",
+        avatar: "👩🏻"
+      },
+      {
+        countryHeader: "PASSPORT • AUSTRALIA",
+        name: "TAYLOR, LIAM JAMES",
+        passportNo: "PA7739105",
+        nationality: "Australia (AUS)",
+        dob: "03/11/1985",
+        sex: "Nam / Male (M)",
+        mrz: "P<AUSTAYLOR<<LIAM<JAMES<<<<<<<<<<<<<<<<<<<<<\nPA77391052AUS8511036M3311031<<<<<<<<<<<<<<08",
+        avatar: "👨🏽"
+      }
+    ];
+
+    const SERVICES = [
+      { id: 1, name: "Phòng lưu trú tiêu chuẩn (gồm ăn sáng)", en: "Standard Homestay Room (incl. Breakfast)", price: 550000, unit: "đêm", qty: 1 },
+      { id: 2, name: "Tour chèo xuồng & Tham quan vườn trái cây", en: "Rowing Boat & Eco Orchard Tour", price: 250000, unit: "khách", qty: 2 },
+      { id: 3, name: "Bữa tối đặc sản miệt vườn Cần Thơ", en: "Authentic Mekong Local Dinner", price: 180000, unit: "suất", qty: 2 },
+      { id: 4, name: "Trải nghiệm làm bánh dân gian Nam Bộ", en: "Traditional Southern Cake Workshop", price: 150000, unit: "khách", qty: 0 },
+      { id: 5, name: "Phụ thu trả phòng trễ (sau 12:00)", en: "Late Check-out Surcharge (per hour)", price: 100000, unit: "giờ", qty: 0 },
+    ];
+
+    const PHRASES = [
+      { code: "Đ1", zone: "red", vn: "Chào đón khách đến nhà vườn", en: "Welcome to our homestay! Please have a seat and enjoy some tea.", ph: "Ueo-căm tu ao-ơ hôm-sờ-tây! Pờ-li hép ơ sít en in-joi săm ti." },
+      { code: "Đ2", zone: "red", vn: "Xin hộ chiếu để khai báo tạm trú", en: "May I please see your passport for legal police registration?", ph: "Mây ai pờ-li si do pát-sờ-poót pho li-gồ pơ-lít re-gít-sờ-trây-sần?" },
+      { code: "Đ3", zone: "red", vn: "Trấn an bảo mật ảnh hộ chiếu (xóa sau 24h)", en: "Your passport photo is only for police check-in and auto-deleted in 24 hours.", ph: "Do pát-sờ-poót phô-tô i ôn-li pho pơ-lít chét-in en ô-tô đi-lít in tuen-ti pho ao-ơ." },
+      { code: "Đ4", zone: "red", vn: "Mời quét mã QR Đỏ khai báo nhanh 30s", en: "Please scan this Red QR code. It takes only 30 seconds.", ph: "Pờ-li sờ-ken đít Rét kiu-a cốt. Ít tếch ôn-li thớt-ti séc-cần." },
+      { code: "Đ5", zone: "red", vn: "Yêu cầu mặc áo phao khi xuống xuồng", en: "For your safety, please wear a life jacket before getting on the boat.", ph: "Pho do sây-ti, pờ-li ueo ơ lai jác-kịt bi-pho gét-ting on đờ bốt." },
+      { code: "Đ6", zone: "red", vn: "Mời ký phiếu cam kết an toàn sông nước", en: "Please read and sign this river safety form before our garden tour.", ph: "Pờ-li rít en sai đít ri-vơ sây-ti phom bi-pho ao-ơ ga-đần tua." },
+
+      { code: "X1", zone: "blue", vn: "Giới thiệu bảng giá niêm yết song ngữ", en: "Here is our official price list. All prices are clear with no hidden fees.", ph: "Hia i ao-ơ óp-phi-sồ pờ-rai lít. Ôn pờ-rai a cờ-lia uýt nô hít-đần phi." },
+      { code: "X2", zone: "blue", vn: "Chào bán thêm tour chèo xuồng & ăn trưa", en: "Would you like to book a rowing boat tour and local lunch? It is 250,000 VND per person.", ph: "Út diu lai tu búc ơ râu-ing bốt tua en lô-cồ lăn? Ít i tu hăn-rịt phíp-ti thao-dần đồng pơ pơ-sần." },
+      { code: "X3", zone: "blue", vn: "Báo phụ thu trả phòng trễ sau 12:00", en: "Late check-out after 12:00 PM has an extra fee of 100,000 VND per hour.", ph: "Lây chét-ao áp-tơ tuen pi-em hét ăn éc-tra phi óp oăn hăn-rịt thao-dần pơ ao-ơ." },
+      { code: "X4", zone: "blue", vn: "Giải thích chính sách hủy phòng 48 giờ", en: "Free cancellation 48 hours before arrival. Late cancellation keeps the 30% deposit.", ph: "Phờ-ri ken-sồ-lây-sần pho-ti ây ao-ơ bi-pho ơ-rai-vồ. Lây ken-sồ-lây-sần kíp thớt-ti pơ-sen đi-po-dít." },
+      { code: "X5", zone: "blue", vn: "Xác nhận giờ ăn tối & hỏi dị ứng thực phẩm", en: "Dinner is served at 6:30 PM. Do you have any food allergies?", ph: "Đin-nơ i sơ-vịt ẹt sích thớt-ti pi-em. Đu diu hép en-ni phút a-lơ-ji?" },
+      { code: "X6", zone: "blue", vn: "Thanh toán tiền mặt / chuyển khoản / QR", en: "Your total bill is ready. We accept cash, bank transfer, or QR payment.", ph: "Do tô-tồ biu i re-đi. Ui ắc-sép két, benh tran-phơ, o kiu-a pây-mần." },
+
+      { code: "L1", zone: "green", vn: "Xin lỗi và tiếp nhận phàn nàn lịch sự", en: "We are very sorry for this inconvenience. We will fix it immediately.", ph: "Ui a ve-ri so-ri pho đít in-cơn-vi-ni-ần. Ui uiu phích ít im-mi-đi-ết-li." },
+      { code: "L2", zone: "green", vn: "Cảnh báo mưa lớn / hoãn chuyến xuồng", en: "Heavy rain is coming. For your safety, we must reschedule the boat trip.", ph: "He-vi rên i căm-ming. Pho do sây-ti, ui mắt ri-sờ-ke-đu đờ bốt chíp." },
+      { code: "L3", zone: "green", vn: "Hỗ trợ khách bị mệt / gọi cấp cứu 115", en: "Are you okay? Do you need a first-aid kit or a doctor? I can call 115.", ph: "A diu ô-kê? Đu diu nít ơ phớt-ết kít o ơ đóc-tơ? Ai ken côn oăn-oăn-phai." },
+      { code: "L4", zone: "green", vn: "Kết nối hotline hỗ trợ phiên dịch nhanh", en: "Please wait one minute. I will call our English support hotline for you.", ph: "Pờ-li uây oăn mi-nít. Ai uiu côn ao-ơ Inh-lít sấp-poót hót-lai pho diu." },
+      { code: "L5", zone: "green", vn: "Mời khách quét QR Xanh lá để lại đánh giá", en: "If you enjoyed your stay, please scan this Green QR code to leave a review!", ph: "Íp diu in-joi do sờ-tây, pờ-li sờ-ken đít Gờ-rin kiu-a cốt tu li-vơ ơ ri-viu!" },
+      { code: "L6", zone: "green", vn: "Tạm biệt và chúc khách thượng lộ bình an", en: "Thank you for visiting Can Tho! We wish you a safe and happy journey.", ph: "Thenh kiu pho vi-dít-ting Cần Thơ! Ui uýt diu ơ sây en hép-pi jơ-ni." }
+    ];
+
+    // ==================== NAVIGATION ====================
+    function switchTab(target) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + target).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.getAttribute('data-target') === target);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (target === 'red') resizeCanvasIfNeeded();
+    }
+
+    function switchRedSub(sub) {
+      document.getElementById('red-sub-ocr').style.display = sub === 'ocr' ? 'block' : 'none';
+      document.getElementById('red-sub-safety').style.display = sub === 'safety' ? 'block' : 'none';
+      document.getElementById('rtab-ocr').classList.toggle('active', sub === 'ocr');
+      document.getElementById('rtab-safety').classList.toggle('active', sub === 'safety');
+      if (sub === 'safety') resizeCanvasIfNeeded();
+    }
+
+    function switchGreenSub(sub) {
+      document.getElementById('green-sub-phrases').style.display = sub === 'phrases' ? 'block' : 'none';
+      document.getElementById('green-sub-support').style.display = sub === 'support' ? 'block' : 'none';
+      document.getElementById('gtab-phrases').classList.toggle('active', sub === 'phrases');
+      document.getElementById('gtab-support').classList.toggle('active', sub === 'support');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ==================== RED ZONE: OCR SIMULATION ====================
+    let countdownInterval = null;
+    let remainingSecs = 86399;
+
+    function formatToday() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mi} - ${dd}/${mm}/${d.getFullYear()}`;
+    }
+
+    function runSampleOCR(idx, btnEl) {
+      if (!document.getElementById('consentCheck').checked) {
+        showToast("⚠️ Vui lòng tích ô đồng ý bảo vệ dữ liệu theo Luật 91/2025/QH15!");
+        return;
+      }
+      document.querySelectorAll('.sample-chip').forEach(c => c.classList.remove('selected'));
+      if (btnEl) btnEl.classList.add('selected');
+
+      const data = SAMPLE_PASSPORTS[idx];
+      document.getElementById('ppCountry').textContent = data.countryHeader;
+      document.getElementById('ppName').textContent = data.name;
+      document.getElementById('ppNo').textContent = data.passportNo;
+      document.getElementById('ppDob').textContent = data.dob;
+      document.getElementById('ppSex').textContent = data.sex.includes('Male') ? 'M' : 'F';
+      document.getElementById('ppNat').textContent = data.nationality.split(' ')[0].toUpperCase();
+      document.getElementById('ppMrz').innerHTML = data.mrz.replace('\n', '<br/>');
+      document.getElementById('ppAvatar').innerHTML = data.avatar;
+
+      triggerScanAnimation(data);
+    }
+
+    function handlePhotoUpload(event) {
+      if (!document.getElementById('consentCheck').checked) {
+        showToast("⚠️ Vui lòng tích ô đồng ý bảo vệ dữ liệu trước khi chụp!");
+        return;
+      }
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('ppAvatar').innerHTML = `<img src="${e.target.result}" alt="Passport" />`;
+        const demoData = SAMPLE_PASSPORTS[0];
+        document.getElementById('ppCountry').textContent = "PASSPORT • PHOTO CAPTURED";
+        triggerScanAnimation(demoData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function triggerScanAnimation(data) {
+      const stage = document.getElementById('scannerStage');
+      const card = document.getElementById('passportCard');
+      const resArea = document.getElementById('ocrResultArea');
+      stage.classList.add('visible');
+      card.classList.add('scanning');
+      resArea.style.display = 'none';
+      document.getElementById('scanStatusText').textContent = "⏳ Đang quét mã MRZ & trích xuất OCR...";
+
+      let elapsed = 0;
+      const start = performance.now();
+      const timerInt = setInterval(() => {
+        elapsed = ((performance.now() - start) / 1000).toFixed(1);
+        document.getElementById('scanTimerText').textContent = elapsed + "s";
+      }, 100);
+
+      setTimeout(() => {
+        clearInterval(timerInt);
+        card.classList.remove('scanning');
+        const finalTime = ((performance.now() - start) / 1000).toFixed(1);
+        document.getElementById('scanStatusText').textContent = "✅ Đã nhận diện 100% ký tự chuẩn MRZ";
+        document.getElementById('scanTimerText').textContent = finalTime + "s";
+        document.getElementById('elapsedBadge').textContent = `Hoàn tất trong ${finalTime} giây`;
+
+        document.getElementById('fName').value = data.name;
+        document.getElementById('fPassport').value = data.passportNo;
+        document.getElementById('fNation').value = data.nationality;
+        document.getElementById('fDob').value = data.dob;
+        document.getElementById('fSex').value = data.sex;
+        document.getElementById('fCheckin').value = formatToday();
+        document.getElementById('sigGuestName').value = data.name;
+
+        resArea.style.display = 'block';
+        document.getElementById('privacyBar').style.display = 'flex';
+        startPrivacyCountdown();
+        showToast("✅ Trích xuất hộ chiếu thành công! Sẵn sàng nộp Cổng DVC.");
+      }, 1800);
+    }
+
+    function startPrivacyCountdown() {
+      clearInterval(countdownInterval);
+      remainingSecs = 23 * 3600 + 59 * 60 + 59;
+      updateClockText();
+      countdownInterval = setInterval(() => {
+        if (remainingSecs > 0) remainingSecs--;
+        updateClockText();
+      }, 1000);
+    }
+
+    function updateClockText() {
+      const h = String(Math.floor(remainingSecs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((remainingSecs % 3600) / 60)).padStart(2, '0');
+      const s = String(remainingSecs % 60).padStart(2, '0');
+      document.getElementById('countdownClock').textContent = `${h}:${m}:${s}`;
+    }
+
+    function deletePhotoNow() {
+      clearInterval(countdownInterval);
+      document.getElementById('scannerStage').classList.remove('visible');
+      document.getElementById('privacyBar').innerHTML = '<div>🛡️ <strong>Đã xóa vĩnh viễn ảnh hộ chiếu gốc</strong> (chỉ giữ dữ liệu chữ khai báo).</div>';
+      showToast("🗑️ Đã xóa vĩnh viễn ảnh hộ chiếu gốc theo Luật 91/2025/QH15!");
+    }
+
+    function copyPoliceData() {
+      const txt = `KHAI BAO TAM TRU (TT 87/2026/TT-BCA)\nHo ten: ${document.getElementById('fName').value}\nSo ho chieu: ${document.getElementById('fPassport').value}\nQuoc tich: ${document.getElementById('fNation').value}\nNgay sinh: ${document.getElementById('fDob').value}\nGioi tinh: ${document.getElementById('fSex').value}\nThoi gian den: ${document.getElementById('fCheckin').value}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast("📋 Đã sao chép dữ liệu chuẩn Cổng DVC! Dán nộp trong 5 giây.");
+        }).catch(() => showToast("📋 Đã sẵn sàng dữ liệu nộp Cổng dịch vụ công lưu trú!"));
+      } else {
+        showToast("📋 Đã sao chép dữ liệu nộp Cổng dịch vụ công lưu trú!");
+      }
+    }
+
+    // ==================== RED ZONE: SIGNATURE PAD ====================
+    const canvas = document.getElementById('sigCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let hasSigned = false;
+
+    function resizeCanvasIfNeeded() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && Math.abs(canvas.width - rect.width) > 20) {
+        canvas.width = rect.width;
+        canvas.height = 145;
+      }
+      ctx.strokeStyle = '#1B365D';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      resizeCanvasIfNeeded();
+      drawing = true;
+      hasSigned = true;
+      document.getElementById('sigPlaceholder').style.display = 'none';
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function drawMove(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function endDraw() { drawing = false; }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', drawMove);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', drawMove, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function clearSignature() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+      document.getElementById('sigPlaceholder').style.display = 'flex';
+      document.getElementById('safetySignedBadge').style.display = 'none';
+    }
+
+    function confirmSafetyForm() {
+      const gName = document.getElementById('sigGuestName').value.trim() || "Khách quốc tế (Demo)";
+      if (!hasSigned) {
+        showToast("✍️ Mời du khách ký xác nhận vào ô chữ ký trước!");
+        return;
+      }
+      const allergy = document.getElementById('allergySelect').options[document.getElementById('allergySelect').selectedIndex].text;
+      document.getElementById('safetySignedInfo').innerHTML =
+        `Du khách: <strong>${gName}</strong> • Dị ứng: ${allergy} • Thời gian ký: ${formatToday()}`;
+      document.getElementById('safetySignedBadge').style.display = 'block';
+      showToast("✅ Đã lưu Phiếu An toàn Sông nước (BM-HS01) hợp lệ!");
+    }
+
+    // ==================== BLUE ZONE: SERVICES & PRICING ====================
+    function formatVND(n) {
+      return n.toLocaleString('vi-VN') + ' VNĐ';
+    }
+
+    function renderServices() {
+      const box = document.getElementById('serviceList');
+      box.innerHTML = SERVICES.map((s, idx) => `
+        <div class="service-item">
+          <div class="svc-info">
+            <div class="svc-name">${s.name}</div>
+            <div class="svc-en">${s.en}</div>
+            <div class="svc-price">${formatVND(s.price)} / ${s.unit}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">−</button>
+            <span class="qty-num">${s.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      updateBill();
+    }
+
+    function changeQty(idx, delta) {
+      SERVICES[idx].qty = Math.max(0, SERVICES[idx].qty + delta);
+      renderServices();
+    }
+
+    function updateBill() {
+      const total = SERVICES.reduce((sum, s) => sum + s.price * s.qty, 0);
+      const deposit = Math.round(total * 0.3);
+      const usd = (total / 25400).toFixed(2);
+      document.getElementById('billTotal').textContent = formatVND(total);
+      document.getElementById('billDeposit').textContent = formatVND(deposit);
+      document.getElementById('billUsd').textContent = `~$${usd} USD`;
+    }
+
+    function showAgreementSummary() {
+      const chosen = SERVICES.filter(s => s.qty > 0);
+      if (chosen.length === 0) {
+        showToast("⚠️ Vui lòng chọn ít nhất 01 dịch vụ để lập báo giá!");
+        return;
+      }
+      const total = chosen.reduce((sum, s) => sum + s.price * s.qty, 0);
+      const itemsHtml = chosen.map(s => `• ${s.name} (x${s.qty} ${s.unit}): <strong>${formatVND(s.price * s.qty)}</strong>`).join('<br/>');
+      const box = document.getElementById('agreementBox');
+      box.innerHTML = `
+        <div style="font-weight:800; color:var(--blue); margin-bottom:4px;">📄 PHIẾU XÁC NHẬN BÁO GIÁ MINH BẠCH (BM-HS02)</div>
+        ${itemsHtml}<br/>
+        <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #93C5FD;">
+          <strong>Tổng cộng / Total:</strong> ${formatVND(total)} (~$${(total/25400).toFixed(2)} USD)<br/>
+          <strong>Chính sách / Policy:</strong> Miễn phí hủy trước 48h • Không phụ phí ẩn • Tuân thủ Luật Bảo vệ dữ liệu 91/2025/QH15.
+        </div>
+      `;
+      box.style.display = 'block';
+      showToast("✅ Đã xuất phiếu báo giá song ngữ cho du khách kiểm tra!");
+    }
+
+    // ==================== GREEN ZONE: PHRASEBOOK & TTS ====================
+    function renderPhrases(filter = 'all') {
+      const list = filter === 'all' ? PHRASES : PHRASES.filter(p => p.zone === filter);
+      const container = document.getElementById('phraseContainer');
+      container.innerHTML = list.map((p, i) => `
+        <div class="phrase-card z-${p.zone}">
+          <div class="phrase-head">
+            <span class="phrase-code">${p.code}</span>
+            <div class="phrase-vn">${p.vn}</div>
+          </div>
+          <div class="phrase-en">🇬🇧 ${p.en}</div>
+          <div class="phrase-phonetic">🗣️ ${p.ph}</div>
+          <button class="speak-btn" onclick="speakEnglish(${PHRASES.indexOf(p)})">
+            🔊 Nghe phát âm tiếng Anh chuẩn
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterPhrases(zone, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderPhrases(zone);
+    }
+
+    function speakEnglish(idx) {
+      const text = PHRASES[idx].en;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+        showToast("🔊 Đang phát âm câu " + PHRASES[idx].code + " bằng tiếng Anh...");
+      } else {
+        showToast("🗣️ Trình duyệt không hỗ trợ loa tự động – hãy đọc phiên âm chữ lớn 16pt!");
+      }
+    }
+
+    // ==================== GREEN ZONE: RATING ====================
+    let currentRating = 5;
+    function setRating(n) {
+      currentRating = n;
+      document.querySelectorAll('#starRow .star').forEach((s, i) => {
+        s.classList.toggle('lit', i < n);
+      });
+    }
+
+    function submitReview() {
+      document.getElementById('reviewDone').style.display = 'block';
+      showToast(`⭐ Đã ghi nhận đánh giá ${currentRating}/5 sao từ du khách!`);
+    }
+
+    // Init
+    renderServices();
+    renderPhrases('all');
+  </script>
+</body>
+</html>
